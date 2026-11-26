@@ -73,12 +73,22 @@
         description = "Merge current branch into default branch";
         body = ''
           set source_branch (git rev-parse --abbrev-ref HEAD) || return 1
+          if test "$source_branch" = HEAD
+            echo "Detached HEAD: check out a branch before merging"
+            return 1
+          end
           set target_branch (git symbolic-ref refs/remotes/origin/HEAD | sed 's|^refs/remotes/origin/||') || return 1
 
           echo "Merge $source_branch into $target_branch"
+          git fetch origin || return 1
+          if not git merge-base --is-ancestor origin/$target_branch $source_branch
+            echo "$source_branch needs a rebase onto $target_branch first:"
+            echo "  git rebase origin/$target_branch"
+            return 1
+          end
           git switch $target_branch || return 1
-          git pull || return 1
-          git merge $source_branch
+          git pull --ff-only || return 1
+          git merge --ff-only $source_branch
         '';
       };
       gscc = {
