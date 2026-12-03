@@ -134,11 +134,12 @@
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     discover
     elisa
-    kdepim-runtime
     krdp
-    kwin-x11
     oxygen
+    plasma-workspace-wallpapers
   ];
+  # Disable KDE PIM suite
+  programs.kde-pim.enable = false;
   # KDE Partition Manager (registers the kpmcore polkit/D-Bus helper system-wide)
   programs.partition-manager.enable = true;
 
@@ -185,14 +186,13 @@
   # Misc system services
   services.kmscon = {
     enable = true;
-    hwRender = true;
-    fonts = [
-      {
-        name = "FiraCode Nerd Font";
-        package = pkgs.nerd-fonts.fira-code;
-      }
-    ];
-    extraOptions = "--xkb-layout de --xkb-variant nodeadkeys";
+    config = {
+      hwaccel = true;
+      font-engine = "pango";
+      font-name = "FiraCode Nerd Font";
+      xkb-layout = "de";
+      xkb-variant = "nodeadkeys";
+    };
   };
   services.pcscd.enable = true;
   services.resolved = {
@@ -281,6 +281,7 @@
     hunspell
     hunspellDicts.de_DE
     hunspellDicts.en_US-large
+    kdePackages.kio-snapshot
     nano
   ];
 

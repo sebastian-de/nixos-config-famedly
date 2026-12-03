@@ -2,10 +2,10 @@
   description = "NixOS configuration for Famedly work laptop";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     famedly-nixos.url = "github:famedly/famedly-nixos";
     home-manager = {
-      url = "github:nix-community/home-manager?ref=release-26.05";
+      url = "github:nix-community/home-manager?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     plasma-manager = {
@@ -17,7 +17,7 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
+    unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     # agent skills for Zed, not a flake
     ponytail = {
       url = "github:DietrichGebert/ponytail";
