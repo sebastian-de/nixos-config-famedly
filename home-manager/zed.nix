@@ -100,15 +100,16 @@ in
         };
       in
       {
-        notion.url = "https://mcp.notion.com/mcp";
         atlassian.url = "https://mcp.atlassian.com/v2/mcp";
+        codebase-memory-mcp.command = "codebase-memory-mcp";
         context7.url = "https://mcp.context7.com/mcp";
+        grafana-ansible = grafana "grafana-ansible" "https://graph.famedly.de";
+        grafana-k8s = grafana "grafana-k8s" "https://grafana.monitoring.cloud.famedly.net";
+        nixos.command = "mcp-nixos";
+        notion.url = "https://mcp.notion.com/mcp";
+        peerless.url = "https://agent-logs.ai.famedly.dev/mcp";
         siderolabs-docs.url = "https://docs.siderolabs.com/mcp";
         terragrunt-docs.url = "https://mcp.docs.terragrunt.com/mcp";
-        grafana-k8s = grafana "grafana-k8s" "https://grafana.monitoring.cloud.famedly.net";
-        grafana-ansible = grafana "grafana-ansible" "https://graph.famedly.de";
-        nixos.command = "mcp-nixos";
-        codebase-memory-mcp.command = "codebase-memory-mcp";
       };
   };
 
