@@ -42,7 +42,7 @@
               launchers = [
                 "applications:org.kde.dolphin.desktop"
                 "applications:firefox.desktop"
-                "applications:org.kde.konsole.desktop"
+                "applications:org.kde.kwi.desktop"
               ];
             };
           }

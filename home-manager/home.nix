@@ -58,11 +58,12 @@ in
     xz
     yq-go
     zip
-    zotero
+    # zotero
 
     # nixos-unstable
     unstable.codebase-memory-mcp
     unstable.headlamp
+    unstable.kwi
     unstable.opencode
   ];
   home.sessionPath = [
